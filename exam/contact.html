@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Send an inquiry about a boat to Rantala Boats.">
+<title>Contact us | Rantala Boats</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">Rantala Boats</a>
+<nav aria-label="Main"><ul><li><a href="index.html">Boats for sale</a></li><li><a href="contact.html" aria-current="page">Contact us</a></li></ul></nav></header>
+<main>
+<h1>Ask about a boat</h1>
+<p class="lead">Fields marked * are required. You can also call or email us using the details below.</p>
+<form action="thanks.html" method="get">
+<label for="name">Name *</label><input type="text" id="name" name="name" autocomplete="name" required minlength="2">
+<label for="email">Email address *</label><input type="email" id="email" name="email" autocomplete="email" required>
+<label for="phone">Phone number (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel">
+<label for="boat">Boat of interest</label><select id="boat" name="boat">
+<option value="terhi">Terhi 475 Twin C</option>
+<option value="saari">Saari 520 Fisher</option>
+<option value="aalto">Aalto 600 Day Cruiser</option>
+</select>
+<label for="message">Message *</label><textarea id="message" name="message" rows="6" required minlength="10"></textarea>
+<button class="button" type="submit">Send inquiry</button>
+</form>
+<script>
+const boat = new URLSearchParams(location.search).get("boat");
+const select = document.getElementById("boat");
+if ([...select.options].some(o => o.value === boat)) select.value = boat;
+</script>
+</main>
+<footer><p><strong>Rantala Boats</strong></p>
+<address>Satamatie 4, 60100 Seinäjoki<br><a href="tel:+358401234567">+358 40 123 4567</a><br><a href="mailto:sales@example.com">sales@example.com</a></address>
+<p>Open Mon–Fri 10–17, Sat 10–14</p></footer>
+</body>
+</html>
